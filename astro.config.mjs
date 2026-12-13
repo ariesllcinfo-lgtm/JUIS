@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://juis-ac.jp',
+  site: 'https://johoku.acta.jp',
   output: 'static',
   integrations: [
     sitemap({

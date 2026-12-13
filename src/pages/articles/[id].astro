@@ -60,21 +60,15 @@ if (isGeneral) {
     "dateModified": item.updatedAt ?? publishedAt,
     ...(item.eyecatch?.url && { "image": item.eyecatch.url }),
     "mainEntityOfPage": new URL(`/articles/${item.id}/`, Astro.site).toString(),
-    "publisher": { "@type": "Organization", "name": "城北情報大学" },
+    "publisher": { "@type": "Organization", "name": "JOHOKU 城北大学構想" },
   };
 } else if (isSyllabus) {
   articleSchema = {
     "@context": "https://schema.org",
     "@type": "Course",
     "name": item.title,
-    "provider": { "@type": "CollegeOrUniversity", "name": "城北情報大学" },
+    "provider": { "@type": "Organization", "name": "JOHOKU 城北大学構想" },
     ...(item.faculty && { "coursePrerequisites": item.faculty }),
-    "hasCourseInstance": {
-      "@type": "CourseInstance",
-      "courseMode": "onsite",
-      ...(item.term && { "courseSchedule": item.term }),
-      ...(item.instructor && { "instructor": { "@type": "Person", "name": item.instructor } }),
-    },
   };
 } else if (isFacultyProfile) {
   articleSchema = {
@@ -82,7 +76,7 @@ if (isGeneral) {
     "@type": "Person",
     "name": item.title,
     ...(item.position && { "jobTitle": item.position }),
-    "worksFor": { "@type": "CollegeOrUniversity", "name": "城北情報大学" },
+    "worksFor": { "@type": "Organization", "name": "JOHOKU 城北大学構想" },
     ...(item.faculty && { "affiliation": item.faculty }),
     ...(item.specialty && { "knowsAbout": item.specialty }),
     ...(item.eyecatch?.url && { "image": item.eyecatch.url }),

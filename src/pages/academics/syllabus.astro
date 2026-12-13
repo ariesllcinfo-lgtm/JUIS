@@ -3,10 +3,12 @@
 import Layout from "../../layouts/Layout.astro";
 import { getArticles } from "../../lib/articles";
 import { getArticleUrl } from "../../lib/getArticleUrl";
+import { notionAcademicsEnabled, getNotionAcademics } from "../../lib/notion-academics.ts";
+const catalog = notionAcademicsEnabled ? await getNotionAcademics() : null;
 
 let syllabusItems = [];
 try {
-  const res = { contents: await getArticles() };
+  const res = { contents: catalog ? [] : await getArticles() };
   syllabusItems = res.contents.filter((a) => a.type?.includes("シラバス"));
 } catch (error) {
   console.error("articlesの取得に失敗しました", error);
@@ -24,6 +26,8 @@ const faculties = [
 
 <Layout title="シラバス" description="城北情報大学のシラバス（授業計画）一覧です。">
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+{catalog ? (<><h1 class="text-3xl font-serif font-bold text-primary mb-4">科目構想</h1><p class="mb-8 text-gray-600">授業計画案。学位・単位授与・開講を保証するものではありません。</p><div class="divide-y divide-gray-200">{catalog.courses.map(c => <article class="py-5"><p class="text-xs text-gray-500">{c.code} ／ {c.faculties.join("・") || "全学共通"} ／ {c.kind}</p><h2 class="text-lg font-bold my-2">{c.name}</h2><p>{c.description}</p><p class="mt-2 text-sm text-gray-600">到達目標：{c.goal}</p></article>)}</div><a class="inline-block mt-8 font-bold text-secondary" href="/academics/">学部構想へ戻る</a></>) : (<>
+
   <h1 class="text-3xl font-serif font-bold text-primary mb-10 border-b pb-4">シラバス</h1>
 
   <div class="flex flex-wrap gap-2 mb-10" id="faculty-filters">
@@ -50,6 +54,7 @@ const faculties = [
     ))}
     {syllabusItems.length === 0 && <p class="text-gray-500 py-10">現在公開中のシラバスはありません。</p>}
   </div>
+</>)}
 </div>
 </Layout>
 

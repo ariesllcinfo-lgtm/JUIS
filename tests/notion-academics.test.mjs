@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadAcademics } from '../src/lib/notion-academics.mjs';
+const ids = ['00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000003','00000000-0000-4000-8000-000000000004'];
+const rich = (s,type='rich_text') => ({type,[type]:[{plain_text:s}]});
+const val = (type,v) => ({type,[type]:v});
+const sel = name => val('select',{name});
+const faculty = {object:'page',id:ids[2],properties:{'公開承認':val('checkbox',true),'名称':rich('情報法経学部','title'),'スラッグ':rich('law'),'テーマカラー':rich('#1e3a8a'),'区分':sel('学部'),'表示順':val('number',1),'学部紹介':rich('概要'),'教育目標':rich('目標')}};
+const course = {object:'page',id:ids[3],properties:{'公開承認':val('checkbox',true),'科目名':rich('法学','title'),'科目コード':rich('LAW-101'),'授業概要':rich('概要'),'到達目標':rich('目標'),'区分':sel('専門'),'所属学部':val('relation',[{id:ids[2]}])}};
+const config = {token:'test',facultySource:ids[0],courseSource:ids[1]};
+const mock = (faculties=[faculty],courses=[course]) => async (url,opts) => {assert.equal(opts.headers['Notion-Version'],'2026-03-11');assert.equal(JSON.parse(opts.body).filter.checkbox.equals,true);return new Response(JSON.stringify({results:url.includes(ids[0])?faculties:courses,has_more:false}),{status:200});};
+test('approved faculty and related course',async()=>{const r=await loadAcademics({...config,fetcher:mock()});assert.equal(r.faculties[0].name,'情報法経学部');assert.deepEqual(r.courses[0].faculties,['情報法経学部']);});
+test('reject empty approved faculty',async()=>{await assert.rejects(loadAcademics({...config,fetcher:mock([])}),/no approved faculty/);});
+test('exclude unapproved even if server returns it',async()=>{const p=structuredClone(faculty);p.properties['公開承認'].checkbox=false;await assert.rejects(loadAcademics({...config,fetcher:mock([p])}),/no approved faculty/);});
+test('reject invalid course relation',async()=>{const p=structuredClone(course);p.properties['所属学部'].relation=[{id:ids[1]}];await assert.rejects(loadAcademics({...config,fetcher:mock([faculty],[p])}),/unavailable faculty/);});
+test('reject HTTP failure and never fall back',async()=>{await assert.rejects(loadAcademics({...config,fetcher:async()=>new Response('',{status:403})}),/HTTP 403/);});
+test('pagination',async()=>{const fetcher=async(url,opts)=>{const b=JSON.parse(opts.body);return new Response(JSON.stringify(url.includes(ids[0])&&!b.start_cursor?{results:[],has_more:true,next_cursor:'next'}:{results:url.includes(ids[0])?[faculty]:[course],has_more:false}));};assert.equal((await loadAcademics({...config,fetcher})).faculties.length,1);});

@@ -1,38 +1,30 @@
 ---
 import "../styles/global.css";
 // schema: そのページ固有の構造化データ（Course/Person/Article等）を1件、または複数件は配列で渡す。
-// 渡さないページではサイト全体の CollegeOrUniversity のみが出力される。
+// 渡さないページではサイト全体の Organization のみが出力される。
 interface Props { title?: string; description?: string; image?: string; ogType?: "website" | "article"; schema?: Record<string, unknown> | Record<string, unknown>[]; }
 const {
-  title = "城北情報大学",
-  description = "城北情報大学公式サイト",
+  title = "JOHOKU 城北大学構想",
+  description = "JOHOKU 城北大学構想の教育・研究サイト",
   image = "/images/main.png",
   ogType = "website",
   schema,
 } = Astro.props;
 const path = Astro.url.pathname;
-const pageTitle = `${title} | Johoku University of Information Studies`;
+const pageTitle = `${title} | JOHOKU Education & Research Project`;
 // microCMSのeyecatch画像は既に絶対URL、それ以外（デフォルト画像等）はサイトURLからの相対パスとして解決する
 const ogImageUrl = image.startsWith("http") ? image : new URL(image, Astro.site).toString();
 const canonicalUrl = new URL(path, Astro.site).toString();
 
-// サイト全体で共通のCollegeOrUniversity。answer engineが「城北情報大学とは何か」を
+// サイト全体で共通のOrganization。answer engineが「JOHOKU 城北大学構想とは何か」を
 // 単独で判断できるよう、どのページにも必ず埋め込む。
 const universitySchema = {
   "@context": "https://schema.org",
-  "@type": "CollegeOrUniversity",
-  "name": "城北情報大学",
-  "alternateName": "Johoku University of Information Studies",
+  "@type": "Organization",
+  "name": "JOHOKU 城北大学構想",
+  "alternateName": "JOHOKU Education & Research Project",
   "url": Astro.site?.toString(),
   "logo": new URL("/header-logo.png", Astro.site).toString(),
-  "address": {
-    "@type": "PostalAddress",
-    "postalCode": "170-0000",
-    "addressRegion": "東京都",
-    "addressLocality": "豊島区",
-    "streetAddress": "城北台1-2-3",
-    "addressCountry": "JP",
-  },
 };
 const pageSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 const allSchemas = [universitySchema, ...pageSchemas].map((s) =>
@@ -41,10 +33,9 @@ const allSchemas = [universitySchema, ...pageSchemas].map((s) =>
 const nav = [
   { href: "/", label: "ホーム" },
   { href: "/articles/", label: "記事・コラム" },
-  { href: "/academics/", label: "学部・大学院" },
+  { href: "/academics/", label: "学部構想" },
   { href: "/library/", label: "図書館" },
-  { href: "/about/", label: "大学紹介" },
-  { href: "/admissions/", label: "入試情報" },
+  { href: "/about/", label: "プロジェクト紹介" },
   { href: "/career/", label: "就職・キャリア支援" },
 ];
 ---
@@ -65,7 +56,7 @@ const nav = [
 
   <!-- OGP（アイキャッチ画像。ページ側でimageを指定しなければ既定の外観写真を使用） -->
   <meta property="og:type" content={ogType} />
-  <meta property="og:site_name" content="城北情報大学" />
+  <meta property="og:site_name" content="JOHOKU 城北大学構想" />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalUrl} />
@@ -82,7 +73,7 @@ const nav = [
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;900&display=swap" rel="stylesheet" />
 
-  <!-- 構造化データ（AEO/SEO）：サイト全体のCollegeOrUniversity + ページ固有のschema -->
+  <!-- 構造化データ（AEO/SEO）：サイト全体のOrganization + ページ固有のschema -->
   {allSchemas.map((s) => (
     <script type="application/ld+json" set:html={s} />
   ))}
@@ -91,8 +82,8 @@ const nav = [
 <header class="fixed w-full z-50 bg-white/95 backdrop-blur shadow-sm border-b border-gray-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-20">
     <a href="/" class="flex-shrink-0 flex items-center gap-3">
-      <img src="/header-logo.png" alt="城北情報大学" class="h-16 w-16 object-contain" />
-      <div><h1 class="font-serif font-bold text-xl tracking-wider text-primary leading-tight">城北情報大学</h1><p class="text-[10px] text-gray-500 tracking-widest uppercase">Johoku University of Information Studies</p></div>
+      <img src="/header-logo.png" alt="JOHOKU 城北大学構想" class="h-16 w-16 object-contain" />
+      <div><h1 class="font-serif font-bold text-xl tracking-wider text-primary leading-tight">JOHOKU 城北大学構想</h1><p class="text-[10px] text-gray-500 tracking-widest uppercase">JOHOKU Education & Research Project</p></div>
     </a>
     <div class="hidden xl:flex items-center gap-5">
       <nav class="flex space-x-5 h-full items-center">
@@ -104,33 +95,33 @@ const nav = [
   </div></div>
   <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-gray-100"><div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">{nav.map(item => <a href={item.href} class="block px-3 py-2 text-base font-medium text-gray-800 hover:bg-gray-50 hover:text-primary">{item.label}</a>)}<a href="/students/" class="block mt-2 px-3 py-2 text-center text-base font-bold text-white bg-secondary rounded">在学生の方</a></div></div>
 </header>
-<main class="flex-grow pt-20"><slot /></main>
+<main class="flex-grow pt-20"><p class="bg-slate-100 text-slate-700 text-sm text-center px-4 py-3">JOHOKUは独立した教育・研究構想です。認可大学・学位授与・学生募集を示すものではありません。</p><slot /></main>
 <footer class="bg-dark text-gray-400 py-12 border-t border-gray-800">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 border-b border-gray-800 pb-8">
 <!-- Brand -->
 <div class="flex flex-col">
 <div class="flex items-center gap-2 mb-4">
-<img src="/footer-logo.png" alt="城北情報大学" class="h-10 w-10 object-contain" />
-<h2 class="font-serif font-bold text-xl text-white">城北情報大学</h2>
+<img src="/footer-logo.png" alt="JOHOKU 城北大学構想" class="h-10 w-10 object-contain" />
+<h2 class="font-serif font-bold text-xl text-white">JOHOKU 城北大学構想</h2>
 </div>
-<p class="text-xs mb-2">〒170-0000 東京都豊島区城北台1-2-3</p>
-<p class="text-xs mb-4">Johoku University of Information Studies</p>
+
+<p class="text-xs mb-4">JOHOKU Education & Research Project</p>
 </div>
 <!-- Links 1 -->
 <div class="flex flex-col space-y-2 text-sm">
 <a class="hover:text-white transition" href="/articles/">記事・コラム</a>
-<a class="hover:text-white transition" href="/academics/">学部・大学院</a>
+<a class="hover:text-white transition" href="/academics/">学部構想</a>
 <a class="hover:text-white transition" href="/faculty/">教員紹介</a>
 <a class="hover:text-white transition" href="/research/">教育・研究</a>
 <a class="hover:text-white transition" href="/institutes/">附属機関</a>
-<a class="hover:text-white transition" href="/about/">大学紹介</a>
-<a class="hover:text-white transition" href="/about/recruitment/">教員採用情報</a>
+<a class="hover:text-white transition" href="/about/">プロジェクト紹介</a>
+
 <a class="hover:text-white transition" href="#">キャンパスライフ</a>
 </div>
 <!-- Links 2 -->
 <div class="flex flex-col space-y-2 text-sm">
-<a class="hover:text-white transition" href="/admissions/">入試情報</a>
+
 <a class="hover:text-white transition" href="/students/">在学生の方</a>
 <a class="hover:text-white transition" href="/career/">就職・キャリア支援</a>
 <a class="hover:text-white transition" href="/library/">電子図書館</a>
@@ -142,7 +133,7 @@ const nav = [
 <a class="hover:text-white transition" href="#">サイトポリシー</a>
 <a class="hover:text-white transition" href="#">プライバシーポリシー</a>
 </div>
-<p>© 2026 Johoku University of Information Studies. All rights reserved.</p>
+<p>© 2026 JOHOKU Education & Research Project. All rights reserved.</p>
 </div>
 </div>
 </footer>
