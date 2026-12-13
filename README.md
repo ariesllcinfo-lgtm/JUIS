@@ -1,6 +1,6 @@
-# JUIS Astro Website
+# JOHOKU（旧JUIS） Astro Website
 
-城北情報大学の公式サイトをAstroで構成したプロジェクトです。
+JOHOKU 城北大学構想の公式サイトをAstroで構成したプロジェクトです。
 
 ## ローカル確認
 
