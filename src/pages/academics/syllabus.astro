@@ -24,7 +24,7 @@ const faculties = [
 ];
 ---
 
-<Layout title="シラバス" description="城北情報大学のシラバス（授業計画）一覧です。">
+<Layout title="シラバス" description="JOHOKU 城北大学構想のシラバス（授業計画）一覧です。">
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
 {catalog ? (<><h1 class="text-3xl font-serif font-bold text-primary mb-4">科目構想</h1><p class="mb-8 text-gray-600">授業計画案。学位・単位授与・開講を保証するものではありません。</p><div class="divide-y divide-gray-200">{catalog.courses.map(c => <article class="py-5"><p class="text-xs text-gray-500">{c.code} ／ {c.faculties.join("・") || "全学共通"} ／ {c.kind}</p><h2 class="text-lg font-bold my-2">{c.name}</h2><p>{c.description}</p><p class="mt-2 text-sm text-gray-600">到達目標：{c.goal}</p></article>)}</div><a class="inline-block mt-8 font-bold text-secondary" href="/academics/">学部構想へ戻る</a></>) : (<>
 

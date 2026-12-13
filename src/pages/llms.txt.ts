@@ -10,7 +10,7 @@ import { getArticles } from "../lib/articles";
 import { getArticleUrl } from "../lib/getArticleUrl";
 
 export const GET: APIRoute = async ({ site }) => {
-  const base = site?.toString().replace(/\/$/, "") ?? "https://juis-ac.jp";
+  const base = site?.toString().replace(/\/$/, "") ?? "https://johoku.acta.jp";
 
   let items: any[] = [];
   try {
@@ -27,9 +27,9 @@ export const GET: APIRoute = async ({ site }) => {
     return `## ${label}\n\n${lines}\n`;
   };
 
-  const body = `# 城北情報大学 (Johoku University of Information Studies)
+  const body = `# JOHOKU 城北大学構想 (JOHOKU Education & Research Project)
 
-> 東京都豊島区に所在する大学の公式サイト。学部・大学院、入試情報、シラバス、教員紹介、お知らせを掲載。
+> 独立した教育・研究構想。学部構想、科目構想、記事、電子図書館を掲載。認可大学・学位授与・学生募集を示さない。
 
 ## 主要ページ
 

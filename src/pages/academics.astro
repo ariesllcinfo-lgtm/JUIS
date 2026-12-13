@@ -17,7 +17,7 @@ const departments = articles.filter((a) => a.type?.includes("学部概要"));
 const graduateSchools = articles.filter((a) => a.type?.includes("大学院概要"));
 ---
 
-<Layout title="学部・大学院" description="城北情報大学の学部・大学院をご紹介します。">
+<Layout title="学部・大学院" description="JOHOKU 城北大学構想の学部・大学院をご紹介します。">
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
 {catalog ? (
   <><h1 class="text-3xl font-serif font-bold text-primary mb-4">学部・大学院構想</h1><p class="mb-8 text-gray-600">独立した教育・研究構想です。認可大学・学位授与・実際の開講を示すものではありません。</p><div class="grid grid-cols-1 md:grid-cols-2 gap-6">{catalog.faculties.map(f => <article id={f.slug} class="bg-white border border-gray-200 rounded-lg p-6" style={{borderTop: `4px solid ${f.color}`}}><p class="text-xs text-gray-500">{f.kind}</p><h2 class="text-xl font-bold mb-4">{f.name}</h2><p class="leading-relaxed mb-4">{f.description}</p><h3 class="font-bold text-sm">教育目標</h3><p class="leading-relaxed">{f.goal}</p></article>)}</div><a class="inline-block mt-8 font-bold text-secondary" href="/academics/syllabus/">科目構想を見る</a></>
