@@ -3,7 +3,7 @@
 import Layout from "../../layouts/Layout.astro";
 import { getArticles } from "../../lib/articles";
 import { getArticleUrl } from "../../lib/getArticleUrl";
-import { notionAcademicsEnabled, getNotionAcademics } from "../../lib/notion-academics";
+import { notionAcademicsEnabled, getNotionAcademics } from "../../lib/notion-academics.ts";
 const catalog = notionAcademicsEnabled ? await getNotionAcademics() : null;
 
 let syllabusItems = [];
