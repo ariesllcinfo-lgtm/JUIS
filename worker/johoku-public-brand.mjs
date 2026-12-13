@@ -33,6 +33,6 @@ export default {async fetch(request){
  .on('header a[href="/about/"],footer a[href="/about/"]',{element(e){e.setInnerContent('プロジェクト紹介')}})
  .on('script[type="application/ld+json"]',{element(e){e.remove()}})
  .on('main',{element(e){e.prepend(notice,{html:true})}});
- if(u.pathname==='/')rewriter.on('main section > div:first-child h2',{element(e){e.setInnerContent('AIが働く社会を、設計する。')}}).on('main section > div:first-child .w-24',{element(e){e.after('<p style="color:white;font-size:16px;margin:0 0 24px">社会科学と情報科学の融合 — 法学を基礎とした制度設計</p><p style="margin:0 0 24px"><a href="/academics/" style="display:inline-block;background:white;color:#1e3a8a;padding:12px 20px;border-radius:6px;font-weight:bold">6学部の構想を見る</a> <a href="/academics/syllabus/" style="display:inline-block;background:white;color:#1e3a8a;padding:12px 20px;border-radius:6px;font-weight:bold">科目構想を見る</a></p>',{html:true})}});
+ if(u.pathname==='/')rewriter.on('main section > div:first-child h2,main section > div:first-child .w-24',{element(e){e.remove()}});
  return rewriter.transform(new Response(response.body,{status:response.status,headers:h}));
 }};
