@@ -43,10 +43,10 @@ export async function loadAcademics({ token, facultySource, courseSource, fetche
   const faculties = facultyPages.map(p => {
     const name = txt(p,'名称','title'), slug = txt(p,'スラッグ'), color = txt(p,'テーマカラー');
     const kind = selected(p,'区分'), order = prop(p,'表示順','number');
-    const description = txt(p,'学部紹介'), goal = txt(p,'教育目標');
-    if (!name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slugs.has(slug) || !/^#[0-9a-f]{6}$/i.test(color) || !['学部','大学院'].includes(kind) || !Number.isFinite(order) || !description || !goal) fail('invalid approved faculty');
+    const description = txt(p,'学部紹介'), goal = txt(p,'教育目標'), department = p.properties?.['学科・専攻'] ? txt(p,'学科・専攻') : '';
+    if (!name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slugs.has(slug) || !/^#[0-9a-f]{6}$/i.test(color) || !['学部','学科','大学院'].includes(kind) || !Number.isFinite(order) || !description || !goal) fail('invalid approved faculty');
     slugs.add(slug);
-    return { id: norm(p.id), name, slug, color, kind, order, description, goal };
+    return { id: norm(p.id), name, slug, color, kind, order, department, description, goal };
   }).sort((a,b) => a.order - b.order || a.slug.localeCompare(b.slug));
   if (!faculties.some(f => f.kind === '学部')) fail('no approved faculty; refuse empty cutover');
   const facultyById = new Map(faculties.map(f => [f.id,f]));
