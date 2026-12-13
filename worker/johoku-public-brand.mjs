@@ -1,7 +1,7 @@
-// Scoped public branding overlay. Private paths, API calls and non-HTML are never rewritten.
+// Branding overlay: same-origin upstream, no API/body/auth changes; successful HTML only.
 const BRAND='JOHOKU 城北大学構想', EN='JOHOKU Education & Research Project';
-const publicPath=p=>p==='/'||/^\/(?:articles|news|topics)(?:\/|$)/.test(p)||/^\/(?:about|library|research)\/?$/.test(p);
-const rename=s=>s.replaceAll('Johoku University of Information Studies',EN).replaceAll('城北情報大学',BRAND);
+const publicPath=p=>p==='/'||/^\/(?:articles|news|topics)(?:\/|$)/.test(p)||/^\/(?:about(?:\/recruitment)?|admissions(?:\/survey)?|library|research|career)\/?$/.test(p)||/^\/students(?:\/(?:account|register|board(?:\/thread)?|books|lectures|creator|library))?\/?$/.test(p)||/^\/admin\/(?:library|students|survey-results)\/?$/.test(p);
+const rename=s=>s.replaceAll('Johoku University of Information Studies',EN).replaceAll('城北情報大学',BRAND).replaceAll('JUIS DIGITAL LIBRARY','JOHOKU DIGITAL LIBRARY').replaceAll('JUIS / LIBRARY ADMINISTRATION','JOHOKU / LIBRARY ADMINISTRATION');
 const notice='<div style="background:#eef2f8;color:#263b5e;padding:12px 20px;font-size:13px;text-align:center">JOHOKUは独立した教育・研究構想です。認可大学・学位授与・学生募集を示すものではありません。</div>';
 export default {async fetch(request){
  const u=new URL(request.url);
@@ -12,6 +12,7 @@ export default {async fetch(request){
  h.set('Cache-Control','no-store');h.set('X-Johoku-Brand','2026-12-13');
  const rewriter=new HTMLRewriter()
  .on('title',{text(t){t.replace(rename(t.text))}})
+ .on('main h1,main h2,main h3,main .library-eyebrow,main p',{text(t){if(/城北情報大学|Johoku University of Information Studies|JUIS DIGITAL LIBRARY|JUIS \/ LIBRARY ADMINISTRATION/.test(t.text))t.replace(rename(t.text));}})
  .on('meta[name="description"],meta[property="og:site_name"],meta[property="og:title"],meta[property="og:description"],meta[name="twitter:title"],meta[name="twitter:description"]',{element(e){const v=e.getAttribute('content');if(v)e.setAttribute('content',rename(v).replaceAll('公式サイト','教育・研究構想'));}})
  .on('link[rel="canonical"],meta[property="og:url"]',{element(e){const k=e.tagName==='link'?'href':'content',v=e.getAttribute(k);if(v){try{const a=new URL(v);if(a.hostname==='juis-ac.jp'){a.hostname='johoku.acta.jp';e.setAttribute(k,a.toString());}}catch{}}}})
  .on('header a[href="/"] h1, footer h2',{element(e){e.setInnerContent(BRAND)}})
