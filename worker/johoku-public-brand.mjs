@@ -5,7 +5,15 @@ const rename=s=>s.replaceAll('Johoku University of Information Studies',EN).repl
 const notice='<div style="background:#eef2f8;color:#263b5e;padding:12px 20px;font-size:13px;text-align:center">JOHOKUは独立した教育・研究構想です。認可大学・学位授与・学生募集を示すものではありません。</div>';
 export default {async fetch(request){
  const u=new URL(request.url);
+ if(u.hostname==='johoku.acta.jp'&&['GET','HEAD'].includes(request.method)&&['/llms.txt','/robots.txt'].includes(u.pathname)){
+   const robots='User-agent: *\nDisallow: /admin/\nDisallow: /students/\nDisallow: /api/\nDisallow: /admissions/survey/\nSitemap: https://johoku.acta.jp/sitemap-index.xml\n';
+   const llms='# JOHOKU 城北大学構想\n\n> 独立した教育・研究構想。認可大学・学位授与・学生募集・実際の開講を示すものではありません。\n\n## 公開資料\n- [ホーム](https://johoku.acta.jp/)\n- [学部構想](https://johoku.acta.jp/academics/)\n- [科目構想](https://johoku.acta.jp/academics/syllabus/)\n- [記事・コラム](https://johoku.acta.jp/articles/)\n- [電子図書館](https://johoku.acta.jp/library/)\n';
+   return new Response(request.method==='HEAD'?null:u.pathname==='/robots.txt'?robots:llms,{headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store','x-johoku-brand':'2026-12-13'}});
+ }
  const response=await fetch(request);
+ if(u.hostname==='johoku.acta.jp'&&request.method==='GET'&&response.status===200&&/^\/sitemap(?:-index|-\d+)?\.xml$/.test(u.pathname)){
+   const h=new Headers(response.headers);for(const k of ['content-length','content-encoding','etag','last-modified'])h.delete(k);h.set('cache-control','no-store');return new Response((await response.text()).replaceAll('https://juis-ac.jp','https://johoku.acta.jp'),{headers:h});
+ }
  if(u.hostname!=='johoku.acta.jp'||!publicPath(u.pathname)||request.method!=='GET'||response.status!==200||!response.headers.get('content-type')?.includes('text/html'))return response;
  const h=new Headers(response.headers);
  for(const key of ['content-length','content-encoding','etag','last-modified'])h.delete(key);
